@@ -1,0 +1,28 @@
+package com.fitness.user.Controller;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.fitness.user.Dto.RegisterRequest;
+import com.fitness.user.Dto.UserResponse;
+import com.fitness.user.Service.UserService;
+
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+
+@RestController
+@RequestMapping("/api/users")
+@AllArgsConstructor
+public class UserController {
+	
+    private UserService userService;
+
+
+	 @PostMapping("/register")
+	    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request){
+	        return ResponseEntity.ok(userService.register(request));
+	    }
+}
