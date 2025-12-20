@@ -25,8 +25,9 @@ import lombok.Data;
 public class EUser {
 
 	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO )
-	private Long id;
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
 	
 	@Column(unique = true)
 	private String email;
